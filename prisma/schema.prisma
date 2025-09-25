@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+    provider = "prisma-client-js"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "sqlite"
+    url      = env("DATABASE_URL")
+}
+
+model Trade {
+    id String @id @default(cuid())
+
+    // Input Token (what you're giving/selling)
+    inputTokenAbbr   String // e.g., "USDT", "BTC"
+    inputTokenChain  String // e.g., "Ethereum", "Bitcoin", "BSC"
+    inputTokenShares Float // Amount of tokens
+    inputTokenUSD    Float // Price in USD
+    inputTokenEUR    Float // Price in EUR
+    inputTokenBTC    Float // Price in BTC
+
+    // Output Token (what you're receiving/buying)
+    outputTokenAbbr   String // e.g., "ETH", "SOL"
+    outputTokenChain  String // e.g., "Ethereum", "Solana"
+    outputTokenShares Float // Amount of tokens received
+    outputTokenUSD    Float // Price in USD
+    outputTokenEUR    Float // Price in EUR
+    outputTokenBTC    Float // Price in BTC
+
+    // Trade metadata
+    wallet    String? // Wallet name (optional)
+    timestamp DateTime // When the trade occurred
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("trades")
+}
